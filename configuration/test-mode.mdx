@@ -1,0 +1,84 @@
+---
+title: "Test Mode"
+description: "Use sandbox mode to test your KKiapay integration before going live."
+---
+
+Test mode (sandbox mode) lets you run end-to-end payment flows without processing real money. When enabled, the plugin sets `sandbox: true` in the widget configuration and routes all API calls to `https://api-sandbox.kkiapay.me` instead of `https://api.kkiapay.me`.
+
+## Enabling test mode
+
+<Steps>
+  <Step title="Open WooCommerce payment settings">
+    Go to **WordPress Admin → WooCommerce → Settings → Payments**.
+  </Step>
+  <Step title="Open the KKiapay settings page">
+    Click **Manage** next to KKiapay.
+  </Step>
+  <Step title="Enable Test Mode">
+    Check the **Enable Test Mode** checkbox.
+  </Step>
+  <Step title="Enter sandbox API keys">
+    Make sure your **Public KEY**, **Private KEY**, and **Secret** fields contain your sandbox credentials from the KKiapay developer dashboard. See [Getting sandbox keys](#getting-sandbox-keys) below.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+<Warning>
+  Never use production/live keys in test mode. Sandbox keys only work against the sandbox endpoint; mixing them with the wrong environment will cause all transaction verifications to fail.
+</Warning>
+
+## Sandbox API endpoint
+
+When test mode is active, every API call the plugin makes is sent to the sandbox base URL:
+
+| Mode | Base URL |
+|------|----------|
+| Test (sandbox) | `https://api-sandbox.kkiapay.me` |
+| Live (production) | `https://api.kkiapay.me` |
+
+Both environments expose the same endpoint paths, for example:
+
+```
+POST https://api-sandbox.kkiapay.me/api/v1/transactions/status
+POST https://api.kkiapay.me/api/v1/transactions/status
+```
+
+The plugin selects the correct base URL automatically based on whether the `testmode` setting is `yes` or `no`.
+
+<Note>
+  Test mode is driven by the API keys, not just the checkbox. Sandbox keys only authenticate against `api-sandbox.kkiapay.me`, and live keys only authenticate against `api.kkiapay.me`. Always make sure your keys match the active mode.
+</Note>
+
+## Getting sandbox keys
+
+Sandbox credentials are separate from your production keys and must be obtained from the KKiapay developer dashboard:
+
+1. Log in to [app.kkiapay.me/dashboard/developers/keys](https://app.kkiapay.me/dashboard/developers/keys).
+2. Switch the dashboard to **Sandbox** mode.
+3. Copy the **Public Key**, **Private Key**, and **Secret** shown for the sandbox environment.
+4. Paste these values into the corresponding fields in your WooCommerce KKiapay settings.
+
+## Switching to live mode
+
+When your integration is working correctly in sandbox, follow these steps to accept real payments:
+
+<Steps>
+  <Step title="Open the KKiapay settings page">
+    Go to **WordPress Admin → WooCommerce → Settings → Payments**, then click **Manage** next to KKiapay.
+  </Step>
+  <Step title="Disable Test Mode">
+    Uncheck the **Enable Test Mode** checkbox.
+  </Step>
+  <Step title="Enter production API keys">
+    Replace the sandbox values in **Public KEY**, **Private KEY**, and **Secret** with your production credentials from the KKiapay dashboard.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+<Warning>
+  Remember to disable test mode before launching your store to customers. Orders placed while test mode is active use the sandbox environment and will not result in real payments.
+</Warning>

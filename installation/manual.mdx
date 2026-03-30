@@ -1,0 +1,54 @@
+---
+title: "Manual Installation"
+description: "Manually upload and install the KKiapay WooCommerce Plugin via FTP or the WordPress admin"
+---
+
+Manual installation gives you direct control over the plugin files. You can either upload the ZIP through the WordPress admin interface or transfer the extracted files to your server via FTP.
+
+<Tabs>
+  <Tab title="WordPress Admin Upload">
+    <Steps>
+      <Step title="Download the plugin ZIP">
+        Download the latest plugin ZIP file from the WordPress plugin directory:
+        [https://wordpress.org/plugins/kkiapay-woocommerce-plugin](https://wordpress.org/plugins/kkiapay-woocommerce-plugin)
+      </Step>
+      <Step title="Log in to your WordPress dashboard">
+        Navigate to your site's admin area and sign in with your administrator credentials.
+      </Step>
+      <Step title="Go to Plugins > Add New > Upload Plugin">
+        In the left-hand menu, click **Plugins** > **Add New Plugin**, then click the **Upload Plugin** button at the top of the page.
+      </Step>
+      <Step title="Upload the ZIP file">
+        Click **Choose File**, select the downloaded ZIP file, and click **Install Now**.
+      </Step>
+      <Step title="Activate the plugin">
+        Once WordPress finishes installing the plugin, click **Activate Plugin**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="FTP Upload">
+    <Steps>
+      <Step title="Download and extract the plugin ZIP">
+        Download the plugin ZIP from [https://wordpress.org/plugins/kkiapay-woocommerce-plugin](https://wordpress.org/plugins/kkiapay-woocommerce-plugin) and extract it on your local machine. You should get a folder named `kkiapay-woocommerce-plugin`.
+      </Step>
+      <Step title="Connect to your server via FTP">
+        Open your FTP client (e.g., FileZilla) and connect to your web server using your FTP credentials.
+      </Step>
+      <Step title="Upload the plugin folder">
+        Navigate to `/wp-content/plugins/` on your server and upload the extracted `kkiapay-woocommerce-plugin` folder into it.
+      </Step>
+      <Step title="Activate the plugin in WordPress Admin">
+        Log in to your WordPress dashboard, go to **Plugins**, find **KKiapay WooCommerce Plugin** in the list, and click **Activate**.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Plugins installed via FTP are not tracked by WordPress's automatic update system. You will need to manually download and re-upload newer versions whenever the plugin is updated. To receive automatic updates, use the WordPress Admin Upload method instead.
+    </Warning>
+
+    <Note>
+      The WordPress Codex contains detailed instructions on manual plugin installation via FTP:
+      [Managing Plugins — Manual Plugin Installation](http://codex.wordpress.org/Managing_Plugins#Manual_Plugin_Installation)
+    </Note>
+  </Tab>
+</Tabs>

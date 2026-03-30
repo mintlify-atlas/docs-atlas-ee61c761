@@ -1,0 +1,80 @@
+---
+title: "FAQ"
+description: "Frequently asked questions about the KKiapay WooCommerce Plugin."
+---
+
+<AccordionGroup>
+
+  <Accordion title="Does this support recurring payments or subscriptions?">
+    The current plugin version (2.4.8) declares support for `products` only. The `subscriptions` capability is not registered, so native WooCommerce Subscriptions recurring billing is not handled automatically by the gateway. For subscription workflows, process recurring charges through the KKiapay merchant dashboard or contact KKiapay support for guidance.
+  </Accordion>
+
+  <Accordion title="Does this require an SSL certificate?">
+    Yes. In live mode, an SSL certificate must be installed on your site. The plugin will display an admin warning in your WordPress dashboard if WooCommerce is not configured to force SSL on checkout pages.
+
+    To enable forced SSL, go to **WooCommerce → Settings → Advanced → Force secure checkout**.
+  </Accordion>
+
+  <Accordion title="Does this support sandbox/test mode for testing?">
+    Yes. Test mode is driven by the API keys you use. Enable test mode in the KKiapay plugin settings and supply your sandbox API keys. In test mode, the plugin points to `https://api-sandbox.kkiapay.me` instead of the production API.
+
+    See [Test Mode](/configuration/test-mode) for setup instructions.
+  </Accordion>
+
+  <Accordion title="What currencies are supported?">
+    Only **XOF** (West African CFA franc / FCFA) is supported. If your WooCommerce store is configured with a different currency, the KKiapay gateway will be automatically disabled and will not appear at checkout.
+
+    To change your currency, go to **WooCommerce → Settings → General → Currency**.
+  </Accordion>
+
+  <Accordion title="What payment methods can my customers use?">
+    Customers can pay with:
+
+    - **Mobile money:** Moov Money, MTN Money, Orange Money, TMoney, FreeMoney, Wave
+    - **Cards:** Visa, Mastercard
+
+    You can restrict the available methods to mobile money only or cards only from the plugin settings. See [Payment Methods](/configuration/payment-methods) for details.
+  </Accordion>
+
+  <Accordion title="Which countries are supported?">
+    KKiapay is currently available in:
+
+    - Benin
+    - Côte d'Ivoire
+    - Togo
+    - Senegal
+
+    See [Supported Countries](/reference/supported-countries) for a full breakdown of payment methods per country.
+  </Accordion>
+
+  <Accordion title="Where can I find my API keys?">
+    Your API keys (public key, private key, and secret key) are available in the KKiapay developer dashboard at [app.kkiapay.me/dashboard/developers/keys](https://app.kkiapay.me/dashboard/developers/keys).
+
+    See [API Keys](/configuration/api-keys) for instructions on adding them to the plugin settings.
+  </Accordion>
+
+  <Accordion title="What is the webhook URL for my store?">
+    Your store's webhook URL is displayed at the bottom of the KKiapay settings page in **WooCommerce Admin → Payments → KKiapay**. It follows this format:
+
+    ```
+    https://yourstore.com/?wc-api=Wc_Kkiapay_Gateway_Webhook
+    ```
+
+    Register this URL in your KKiapay dashboard under **Developers → API Keys** to enable server-to-server payment confirmation. See [Webhooks](/guides/webhooks) for more information.
+  </Accordion>
+
+  <Accordion title="Can I issue refunds through WooCommerce?">
+    Yes. Refunds can be initiated directly from the WooCommerce order detail screen. The plugin calls the KKiapay API to revert the transaction and records the refund details as an order note.
+
+    See [Refunds](/guides/refunds) for step-by-step instructions.
+  </Accordion>
+
+  <Accordion title="Is the plugin compatible with WooCommerce Blocks?">
+    Yes. The plugin includes full WooCommerce Blocks support for both the cart block and the checkout block. It is also compatible with HPOS (High-Performance Order Storage).
+  </Accordion>
+
+  <Accordion title="Where can I get support?">
+    Visit the KKiapay help desk at [kkiapay.zendesk.com/hc/en-us](https://kkiapay.zendesk.com/hc/en-us) to open a support ticket or browse existing articles.
+  </Accordion>
+
+</AccordionGroup>

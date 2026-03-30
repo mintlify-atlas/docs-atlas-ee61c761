@@ -1,80 +1,80 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Get KKiapay accepting payments in your WooCommerce store in minutes."
 ---
 
-## Get started in three steps
+This guide walks you through installing and configuring the KKiapay WooCommerce Plugin so you can start accepting mobile money and card payments.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Create a KKiapay account">
+    Sign up for a free merchant account at [kkiapay.me](https://kkiapay.me). Once registered, open the **Developer Dashboard** at [app.kkiapay.me/dashboard/developers/keys](https://app.kkiapay.me/dashboard/developers/keys) to find your API keys:
 
-### Step 1: Set up your local environment
+    - **Public Key** — identifies your account in the payment widget
+    - **Private Key** — used for transaction verification
+    - **Secret** — used for webhook signature validation
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    KKiapay provides separate sets of keys for sandbox (test) and live (production) environments.
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Install the plugin">
+    Install the KKiapay WooCommerce Plugin from the WordPress plugin directory:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    1. Log in to your WordPress Admin dashboard
+    2. Go to **Plugins > Add New**
+    3. Search for **KKiapay WooCommerce Plugin**
+    4. Click **Install Now**, then **Activate**
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    For manual installation options, see [Manual Installation](/installation/manual).
+  </Step>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+  <Step title="Set your store currency to XOF">
+    The plugin only works when your store currency is **XOF (FCFA)**. Go to **WooCommerce > Settings > General**, set **Currency** to **XOF (West African CFA franc)**, and save.
 
-### Step 3: Go live
+    <Warning>
+      If the store currency is not XOF, the KKiapay payment gateway is automatically disabled. You will see an error message in the payment settings until the currency is corrected.
+    </Warning>
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Step title="Configure your API keys">
+    Go to **WooCommerce > Settings > Payments** and click **Manage** next to KKiapay.
+
+    Enter the following credentials from your KKiapay dashboard:
+
+    - **Public KEY** — paste your Public Key
+    - **Private KEY** — paste your Private Key
+    - **Secret** — paste your Secret
+
+    For more detail on each key, see [API Keys](/configuration/api-keys).
+  </Step>
+
+  <Step title="Enable test mode and place a test order">
+    Before going live, enable **Test Mode** in the settings and enter your **sandbox** API keys. Place a test order on your store to verify the payment flow works end to end.
+
+    <Note>
+      In test mode, all API calls go to `https://api-sandbox.kkiapay.me` instead of the production endpoint. Use sandbox keys (not live keys) in this mode.
+    </Note>
+
+    When you're ready to accept real payments, uncheck **Enable Test Mode**, enter your live API keys, and save.
+  </Step>
+</Steps>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Configure payment methods" icon="credit-card" href="/configuration/payment-methods">
+    Choose which payment methods (mobile money, cards, or both) to offer at checkout.
+  </Card>
+  <Card title="Set up webhooks" icon="webhook" href="/guides/webhooks">
+    Configure webhooks to reliably confirm payments even when the customer's connection drops.
+  </Card>
+  <Card title="Widget customization" icon="palette" href="/configuration/widget-settings">
+    Match the payment widget to your store's branding.
+  </Card>
+  <Card title="Checkout flow" icon="cart-shopping" href="/guides/checkout-flow">
+    Understand how the payment process works from order to confirmation.
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+<Tip>
+  Set up the webhook URL in your KKiapay dashboard to ensure orders are updated even if the payment callback redirect fails. See [Webhooks](/guides/webhooks).
+</Tip>

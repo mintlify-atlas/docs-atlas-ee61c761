@@ -1,97 +1,61 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "KKiapay WooCommerce Plugin"
+description: "Accept mobile money, credit card, and bank payments in your WooCommerce store with the KKiapay payment gateway."
 ---
 
-## Setting up
+The KKiapay WooCommerce Plugin extends your WooCommerce store to accept payments via the KKiapay widget — supporting mobile money operators (MTN Money, Moov Money, Orange Money, TMoney, FreeMoney, Wave), Visa, and Mastercard across West Africa.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Install and configure the plugin in minutes and start accepting payments.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Requirements" icon="list-check" href="/requirements">
+    Check system requirements before installing the plugin.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Installation" icon="download" href="/installation/automatic">
+    Step-by-step installation guides for automatic and manual methods.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="API Keys" icon="key" href="/configuration/api-keys">
+    Get your KKiapay API keys and configure them in your store.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Why KKiapay?
 
-Everything you need to create world-class documentation.
+KKiapay is a developer-friendly payment solution built for West Africa. It has no setup fees, no hidden costs, and integrates directly with your WooCommerce checkout.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Mobile Money" icon="mobile" href="/configuration/payment-methods">
+    Accept MTN Money, Moov Money, Orange Money, TMoney, FreeMoney, and Wave.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Card Payments" icon="credit-card" href="/configuration/payment-methods">
+    Accept Visa and Mastercard payments from your customers.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Webhooks" icon="webhook" href="/guides/webhooks">
+    Set up webhooks to reliably confirm payments even with network issues.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Sandbox Mode" icon="flask" href="/configuration/test-mode">
+    Test your integration safely before going live.
   </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Get up and running
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Create a KKiapay account">
+    Sign up for a free merchant account at [kkiapay.me](https://kkiapay.me) and retrieve your API keys from the dashboard.
+  </Step>
+  <Step title="Install the plugin">
+    Install the KKiapay WooCommerce Plugin directly from the WordPress plugin directory or upload it manually.
+  </Step>
+  <Step title="Configure your keys">
+    Enter your Public Key, Private Key, and Secret in the WooCommerce payment settings panel.
+  </Step>
+  <Step title="Start accepting payments">
+    Enable the gateway and your customers can pay at checkout using mobile money or card.
+  </Step>
+</Steps>
+
+<Note>
+  KKiapay requires your WooCommerce store currency to be set to **XOF (FCFA)**. The plugin will be automatically disabled if a different currency is configured.
+</Note>

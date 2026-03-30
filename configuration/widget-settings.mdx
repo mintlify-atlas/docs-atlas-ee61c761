@@ -1,0 +1,95 @@
+---
+title: "Widget Settings"
+description: "Customize the appearance and position of the KKiapay payment widget."
+---
+
+The KKiapay payment widget is an iframe that opens on your checkout page. Several settings control how it looks and where it appears. All are optional — the widget works with its defaults if these fields are left blank.
+
+<Note>
+  The theme and position settings are optional. The widget will open with its default appearance and centered position if these fields are left empty.
+</Note>
+
+## Widget position
+
+The **Widget Position** setting controls where the payment widget appears on the page relative to the viewport.
+
+| Value | Label | Description |
+|-------|-------|-------------|
+| `center` | Center | Widget opens in the center of the screen (default) |
+| `right` | Right Side | Widget is anchored to the right edge of the viewport |
+| `left` | Left Side | Widget is anchored to the left edge of the viewport |
+
+**To change the position:**
+
+<Steps>
+  <Step title="Open WooCommerce payment settings">
+    Go to **WordPress Admin → WooCommerce → Settings → Payments**.
+  </Step>
+  <Step title="Open the KKiapay settings page">
+    Click **Manage** next to KKiapay.
+  </Step>
+  <Step title="Choose a position">
+    Use the **(Optional) Widget Position** dropdown to select **Right Side**, **Left Side**, or **Center**.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+## Widget theme color
+
+The **Widget Theme** field accepts any CSS color value. This color is applied to the primary UI elements inside the KKiapay payment widget, letting you match it to your store's brand.
+
+Accepted formats:
+
+```
+red
+#b6395c
+#FF0000
+```
+
+<Tip>
+  Use your store's primary brand color so the widget feels like a seamless part of the checkout experience rather than a third-party popup.
+</Tip>
+
+**To set a theme color:**
+
+<Steps>
+  <Step title="Open the KKiapay settings page">
+    Go to **WordPress Admin → WooCommerce → Settings → Payments**, then click **Manage** next to KKiapay.
+  </Step>
+  <Step title="Enter a color">
+    Type a color name or hex code into the **(Optional) Widget Theme** field.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+## Checkout title
+
+The **Title** field sets the payment method name that customers see on the checkout page (e.g. in the list of available payment options).
+
+- **Default:** `Pay by Mobile Money and Credit Card (Kkiapay)`
+- This field is optional. Leave it blank to use the default text.
+
+## Checkout description
+
+The **Description** field sets the short description displayed beneath the payment method title on the checkout page.
+
+- **Default:** `Use kkiapay to pay with your Mobile Money account, credit card or bank account`
+- This field is optional. Leave it blank to use the default text.
+
+---
+
+These four values are passed directly to the KKiapay widget when it initializes:
+
+```json
+{
+  "key": "<your public key>",
+  "paymentmethod": "all",
+  "theme": "#b6395c",
+  "position": "center",
+  "sandbox": false
+}
+```

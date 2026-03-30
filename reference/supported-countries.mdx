@@ -1,0 +1,46 @@
+---
+title: "Supported Countries"
+description: "Countries and payment methods supported by KKiapay."
+---
+
+KKiapay is a West African payment gateway supporting mobile money, credit cards, and direct bank payments across multiple countries.
+
+<Note>
+  The list of supported countries is growing. Visit [kkiapay.me/features/supported-countries](https://kkiapay.me/features/supported-countries) for the latest information.
+</Note>
+
+## Supported Countries
+
+<CardGroup cols={2}>
+  <Card title="Benin" icon="flag" />
+  <Card title="Côte d'Ivoire" icon="flag" />
+  <Card title="Togo" icon="flag" />
+  <Card title="Senegal" icon="flag" />
+</CardGroup>
+
+## Payment Methods by Country
+
+The table below shows which payment methods are generally available per country. Exact operator availability may vary — refer to [kkiapay.me/features/supported-countries](https://kkiapay.me/features/supported-countries) for the most current information.
+
+| Payment Method | Benin | Côte d'Ivoire | Togo | Senegal |
+|----------------|:-----:|:-------------:|:----:|:-------:|
+| Moov Money     | ✓     | ✓             | ✓    |         |
+| MTN Money      | ✓     | ✓             |      |         |
+| Orange Money   |       | ✓             |      | ✓       |
+| TMoney         |       |               | ✓    |         |
+| FreeMoney      |       |               |      | ✓       |
+| Wave           |       | ✓             |      | ✓       |
+| Visa           | ✓     | ✓             | ✓    | ✓       |
+| Mastercard     | ✓     | ✓             | ✓    | ✓       |
+
+You can restrict the payment methods shown to customers (e.g. mobile money only or cards only) from the plugin settings. See [Payment Methods](/configuration/payment-methods) for details.
+
+## Currency
+
+All KKiapay transactions are processed in **XOF** (West African CFA franc / FCFA). This is the only supported currency.
+
+<Warning>
+  Your WooCommerce store currency **must** be set to XOF. If a different currency is configured, the KKiapay payment gateway will be automatically disabled and will not appear at checkout.
+</Warning>
+
+To update your store currency, go to **WooCommerce → Settings → General → Currency**.

@@ -1,0 +1,88 @@
+---
+title: "Checkout Flow"
+description: "Understand how KKiapay handles payments from checkout to order completion."
+---
+
+This page documents the end-to-end payment flow — from the customer selecting KKiapay at checkout to the final order status update.
+
+## Customer checkout steps
+
+<Steps>
+  <Step title="Select KKiapay at checkout">
+    The customer selects **Pay by Mobile Money and Credit Card (KKiapay)** as their payment method on the WooCommerce checkout page.
+  </Step>
+  <Step title="Place the order">
+    The customer clicks **Place order**. WooCommerce calls `process_payment()`, which redirects the customer to the WooCommerce receipt page (the checkout payment URL).
+  </Step>
+  <Step title="Proceed to payment">
+    On the receipt page, the customer sees a confirmation message, a **Proceed to payment** button, and a **Cancel order** link.
+  </Step>
+  <Step title="KKiapay widget opens">
+    Clicking **Proceed to payment** opens the KKiapay payment widget. The widget is initialized with the order data and the customer's billing details.
+
+    <Info>
+      The KKiapay widget is loaded from the KKiapay CDN at `https://cdn.kkiapay.me/k.js`. An active internet connection is required on the customer's device.
+    </Info>
+  </Step>
+  <Step title="Customer completes payment">
+    The customer selects their preferred payment method (Mobile Money, card, etc.) and completes the transaction inside the widget.
+  </Step>
+  <Step title="Redirect back to the store">
+    After the transaction, KKiapay redirects the customer to the store's callback URL. The plugin verifies the transaction and updates the order status accordingly.
+
+    <Note>
+      The callback URL follows the format: `https://yourstore.com/?wc-api=WC_Kkiapay_Gateway&order_id=<ORDER_ID>`. The `on_kkiapay_back()` handler processes this redirect and calls `KkiapayGateway::verifyTransaction()` to confirm the result with the KKiapay API.
+    </Note>
+  </Step>
+</Steps>
+
+## Order status outcomes
+
+The plugin's `on_kkiapay_back()` function verifies each transaction via the KKiapay API and sets the WooCommerce order status based on the result.
+
+| Transaction result | Order status | Customer message |
+|--------------------|--------------|-----------------|
+| SUCCESS and amount >= order total | **Completed** | "Your payment was successful, we are now processing your order." |
+| PENDING | **On Hold** | "Your payment has not been confirmed yet, so we have to put your order on-hold. If this persists, please contact us." |
+| Amount paid < order total | **On Hold** | Customer receives an on-hold notice; an admin note records the discrepancy: paid amount, expected amount, and the KKiapay transaction reference. |
+| FAILED | **Failed** | "Your payment failed. Please, try funding your account." Customer is redirected back to the checkout page. |
+
+When an order is marked **Completed**, the plugin also:
+- Adds private order notes with the KKiapay transaction ID
+- Stores the transaction ID as order meta (`_transaction_id`) for refund use
+- Reduces stock levels
+- Empties the customer's cart
+- Redirects the customer to the thank-you page
+
+## Transaction data sent to KKiapay
+
+The following data is passed to the KKiapay widget when it is initialized on the receipt page:
+
+| Field | Value | Source |
+|-------|-------|--------|
+| `amount` | Order total | `$order->get_total()` |
+| `phone` | Billing phone number | `$order->get_billing_phone()` |
+| `email` | Billing email address | `$order->get_billing_email()` |
+| `name` | Billing full name | `$order->get_formatted_billing_full_name()` |
+| `key` | Public API key | Plugin settings |
+| `sandbox` | Test mode enabled (`true`/`false`) | Plugin settings |
+| `paymentmethod` | Configured payment method (`all`, `momo`, or `card`) | Plugin settings |
+| `theme` | Widget color (e.g. `#FF0000`) | Plugin settings |
+| `position` | Widget position (`left`, `center`, or `right`) | Plugin settings |
+| `callback` | Store callback URL | Generated per order |
+
+The widget also receives a `data` object with additional context:
+
+```json
+{
+  "sdk": "woocommerce",
+  "woocommerce_version": "8.x.x",
+  "order_id": 123,
+  "orderer_name": "Jane Doe",
+  "orderer_email": "jane@example.com",
+  "orderer_phone": "+22961234567",
+  "products": "Product Name [product_id: 12] (Qty: 2) | Another Product [product_id: 15] (Qty: 1)"
+}
+```
+
+This `data` object is stored as `stateData` in the KKiapay transaction record and is used by the webhook handler to match incoming webhook events back to the correct WooCommerce order.

@@ -1,0 +1,57 @@
+---
+title: "API Keys"
+description: "Configure your KKiapay API keys in WooCommerce."
+---
+
+## Getting your API keys
+
+All three API keys are found in the KKiapay merchant dashboard under **Developers → API Keys**:
+[app.kkiapay.me/dashboard/developers/keys](https://app.kkiapay.me/dashboard/developers/keys)
+
+| Key | Settings label | Purpose |
+|-----|---------------|---------|
+| Public Key | **Public KEY** | Identifies your account in the payment widget (`X-API-KEY` header) |
+| Private Key | **Private KEY** | Used for transaction verification (`X-PRIVATE-KEY` header) |
+| Secret | **Secret** | Used for webhook signature verification (`X-SECRET-KEY` header) |
+
+The plugin sends all three keys to `https://api.kkiapay.me/api/v1/transactions/status` when verifying a transaction after payment.
+
+<Note>
+  All three key fields are rendered as password inputs in the WooCommerce settings form, so their values are masked on screen.
+</Note>
+
+## Entering keys in WooCommerce
+
+<Steps>
+  <Step title="Open WooCommerce payment settings">
+    Go to **WordPress Admin → WooCommerce → Settings → Payments**.
+  </Step>
+  <Step title="Open the KKiapay settings page">
+    Click **Manage** next to KKiapay.
+  </Step>
+  <Step title="Enter your Public Key">
+    Paste your Public Key into the **Public KEY** field.
+  </Step>
+  <Step title="Enter your Private Key">
+    Paste your Private Key into the **Private KEY** field.
+  </Step>
+  <Step title="Enter your Secret">
+    Paste your Secret into the **Secret** field.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+<Warning>
+  Never commit or share your private key or secret. These are sensitive credentials that grant access to your KKiapay account and transaction data.
+</Warning>
+
+## Test vs. live keys
+
+KKiapay provides two separate sets of keys:
+
+- **Sandbox keys** — use these while **Test Mode** is enabled. Requests are routed to `https://api-sandbox.kkiapay.me`.
+- **Production keys** — use these in live mode. Requests are routed to `https://api.kkiapay.me`.
+
+Both sets are available from the same dashboard page. See [Test Mode](/configuration/test-mode) for instructions on switching between environments.

@@ -1,0 +1,60 @@
+---
+title: "Transaction Statuses"
+description: "Reference for all KKiapay transaction status codes and their corresponding WooCommerce order statuses."
+---
+
+When a payment is processed, KKiapay returns a status code that the plugin uses to update the WooCommerce order. This page documents every possible status code, its meaning, and the resulting order state.
+
+## KKiapay Status Codes
+
+| Status Code | Description | WooCommerce Order Status |
+|-------------|-------------|--------------------------|
+| `SUCCESS` | Payment was successful and the paid amount meets or exceeds the order total | Completed |
+| `PENDING` | Payment was initiated but has not yet been confirmed | On Hold |
+| `FAILED` | Payment failed | Failed |
+| `INVALID_TRANSACTION` | The transaction ID is invalid | Failed |
+| `INVALID_TRANSACTION_TYPE` | The transaction type is not supported | Failed |
+| `TRANSACTION_NOT_FOUND` | The transaction could not be found (API error or lookup failure) | Failed |
+| `TRANSACTION_NOT_ELIGIBLE` | The transaction is not eligible for this operation (e.g. a refund) | — |
+| `INSUFFICIENT_FUND` | The customer has insufficient funds to complete the payment | Failed |
+| `REVERTED` | The transaction was refunded or reverted | — |
+
+Any status code not explicitly handled by the plugin (including unrecognised values) is treated as a failure and results in a **Failed** order.
+
+## Amount Mismatch Handling
+
+Even when the KKiapay status is `SUCCESS`, the plugin performs an additional amount check. If the amount paid is **less than the order total**, the order is placed **On Hold** rather than completed.
+
+An admin-only order note is automatically added in this case:
+
+```
+Attention: New order has been placed on hold because of incorrect payment amount or currency.
+Amount paid: [currency] [amount paid]
+Order amount: [currency] [order amount]
+Reference: [transactionId]
+```
+
+This allows store administrators to review the discrepancy before fulfilling the order.
+
+## WooCommerce Order Notes
+
+The plugin adds order notes at each stage to provide a clear audit trail.
+
+**On successful payment:**
+
+- `"Payment was successful on Kkiapay"`
+- `"Kkiapay transaction Id: [transactionId]"`
+- Customer-visible note: *"Thank you for your order. Your payment was successful, we are now **processing** your order."*
+
+**On pending payment:**
+
+- Customer-visible note: *"Thank you for your order. Your payment has not been confirmed yet, so we have to put your order **on-hold**. If this persists, please contact us for information regarding this order."*
+
+**On failed payment:**
+
+- `"The order payment failed on Kkiapay"`
+- Customer-visible note: *"Your payment **failed**. Please, try funding your account."*
+
+<Note>
+  You can verify the status of any transaction at any time from the [KKiapay merchant dashboard](https://app.kkiapay.me). The transaction ID recorded on the WooCommerce order can be used to look up the transaction directly.
+</Note>

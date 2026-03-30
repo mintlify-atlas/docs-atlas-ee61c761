@@ -1,0 +1,54 @@
+---
+title: "Payment Methods"
+description: "Configure which payment methods are available to customers at checkout."
+---
+
+## Available options
+
+The **Payment methods** setting controls which payment types the KKiapay widget offers at checkout. There are three options:
+
+| Value | Label | When to use |
+|-------|-------|-------------|
+| `all` | All | Accept every supported payment type — the default and recommended choice for most stores |
+| `momo` | Mobile Money | Restrict checkout to Mobile Money wallets only |
+| `card` | Bank Cards | Restrict checkout to Visa and Mastercard only |
+
+When **All** is selected, customers can pay with any of the following providers:
+
+- **Mobile Money**: Moov Money, MTN Money, Orange Money, TMoney, FreeMoney, Wave
+- **Cards**: Visa, Mastercard
+
+<Tip>
+  Use **All** unless you have a specific reason to restrict payment types. Offering every option maximises the number of customers who can complete checkout.
+</Tip>
+
+## Setting your preference
+
+<Steps>
+  <Step title="Open WooCommerce payment settings">
+    Go to **WordPress Admin → WooCommerce → Settings → Payments**.
+  </Step>
+  <Step title="Open the KKiapay settings page">
+    Click **Manage** next to KKiapay.
+  </Step>
+  <Step title="Select a payment method">
+    Use the **(Optional) Payment methods** dropdown to choose **All**, **Mobile Money**, or **Bank Cards**.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+## What customers see
+
+Regardless of which option is configured, the checkout page always shows the following provider list beneath the KKiapay payment option:
+
+```
+Moov Money, MTN Money, Orange Money, TMoney, FreeMoney, Wave, Visa, Mastercard
+```
+
+The widget itself will only present the methods that match your configured `paymentmethod` value once it opens.
+
+## Country availability
+
+Not all payment providers are available in every country. Availability depends on the customer's country (Benin, Côte d'Ivoire, Togo, Senegal, and others). See [Supported Countries](/reference/supported-countries) for a full breakdown.

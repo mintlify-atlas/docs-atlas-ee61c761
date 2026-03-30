@@ -1,0 +1,54 @@
+---
+title: "Processing Refunds"
+description: "How to issue refunds for KKiapay transactions via the KKiapay dashboard."
+---
+
+<Warning>
+  The current version of the plugin (2.4.8) does not register WooCommerce's `refunds` capability, so the **Refund via KKiapay** button does not appear on the WooCommerce order screen. Refunds must be processed directly from the **KKiapay merchant dashboard**.
+</Warning>
+
+The plugin includes a `process_refund()` function that calls the KKiapay API's `/api/v1/transactions/revert` endpoint, but WooCommerce only invokes this function when the payment gateway declares `"refunds"` in its `supports` array. In version 2.4.8 that declaration is not active.
+
+## Issuing a refund via the KKiapay dashboard
+
+To refund a completed KKiapay transaction, use the KKiapay merchant dashboard:
+
+<Steps>
+  <Step title="Find the transaction ID">
+    Open the WooCommerce order. The KKiapay transaction ID is recorded in the order notes (added when the payment was confirmed) and stored as the `_transaction_id` order meta value.
+  </Step>
+  <Step title="Log in to your KKiapay dashboard">
+    Go to [app.kkiapay.me](https://app.kkiapay.me) and sign in with your merchant credentials.
+  </Step>
+  <Step title="Locate the transaction">
+    Navigate to the **Transactions** section and find the transaction using the transaction ID from the order notes.
+  </Step>
+  <Step title="Request a refund">
+    Use the refund or reversal option available on the transaction detail page.
+  </Step>
+</Steps>
+
+## How the plugin's refund function works
+
+When the `process_refund()` capability is active (it may be enabled in a future plugin version), the flow is:
+
+1. WooCommerce calls `process_refund($order_id, $amount, $reason)`
+2. The plugin checks that **Public Key** and **Secret** are both configured — returns `false` otherwise
+3. The plugin retrieves the `_transaction_id` from order meta — returns `false` if missing
+4. The plugin calls `KkiapayGateway::refundTransaction($transactionId)`, which POSTs to `/api/v1/transactions/revert`
+5. On success, a note is added: `Refunded [amount]. Transaction ID: [id]. Reason: [reason]`
+6. On API failure, a `WP_Error` is returned with the error message from KKiapay
+
+### API request details
+
+| Detail | Value |
+|--------|-------|
+| Endpoint | `POST /api/v1/transactions/revert` |
+| Base URL (live) | `https://api.kkiapay.me` |
+| Base URL (sandbox) | `https://api-sandbox.kkiapay.me` |
+| Required header | `X-API-KEY` (Public Key) |
+| Body | `{ "transactionId": "<id>" }` |
+
+<Note>
+  Only the Public Key (`X-API-KEY`) is sent with refund requests — unlike transaction verification, which also sends the Private Key and Secret.
+</Note>

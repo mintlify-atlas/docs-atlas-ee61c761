@@ -1,0 +1,39 @@
+---
+title: "Requirements"
+description: "System requirements for the KKiapay WooCommerce Plugin."
+---
+
+Before installing the plugin, make sure your environment meets all of the requirements below.
+
+## System requirements
+
+| Requirement | Minimum version |
+|---|---|
+| WordPress | 6.0 or higher (tested up to 6.4.3) |
+| WooCommerce | 6.0 or higher (tested up to 6.4.3) |
+| PHP | 7.4 or higher |
+| SSL certificate | Required in live / production mode |
+| Store currency | XOF (FCFA) |
+| KKiapay merchant account | Required (free to create) |
+
+## SSL certificate
+
+<Note>
+  In live mode, an SSL certificate must be installed on your site. The plugin will show an admin notice if SSL is not enforced on checkout pages. You can enforce SSL under **WooCommerce > Settings > Advanced > Force secure checkout**.
+</Note>
+
+SSL is not required in sandbox / test mode, so you can develop and test locally without a certificate.
+
+## Store currency
+
+<Note>
+  The plugin validates the store currency on activation. If the currency is not XOF, the payment gateway is automatically disabled with an error message. Change the currency to **XOF (FCFA)** under **WooCommerce > Settings > General > Currency** to re-enable the gateway.
+</Note>
+
+XOF (West African CFA franc) is the only supported currency because KKiapay operates in Benin, Côte d'Ivoire, Togo, and Senegal — all of which use XOF.
+
+## KKiapay merchant account
+
+You need a KKiapay merchant account to obtain the API credentials (Public Key, Private Key, Secret) that the plugin requires.
+
+Creating an account is free and takes only a few minutes. Go to [kkiapay.me](https://kkiapay.me) to sign up. Once registered, open the **Developer Dashboard** to find your API keys for both sandbox and live environments.

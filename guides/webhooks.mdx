@@ -1,0 +1,84 @@
+---
+title: "Webhooks"
+description: "Configure webhooks for reliable payment confirmation."
+---
+
+<Note>
+  Your webhook URL is displayed at the bottom of the KKiapay settings page in WooCommerce (**WooCommerce > Settings > Payments > KKiapay > Manage**).
+</Note>
+
+## Why configure a webhook
+
+When a customer completes a payment, KKiapay redirects them back to your store so the plugin can verify the transaction and update the order. If the customer's internet connection drops after payment — or if they close the browser tab before the redirect completes — your store never receives the callback and the order remains in its initial state.
+
+Webhooks solve this problem. KKiapay sends a server-to-server POST request directly to your store after every transaction, independent of the customer's browser. This ensures orders are updated even when the redirect fails.
+
+## Your webhook URL
+
+<Steps>
+  <Step title="Open the KKiapay settings page">
+    Go to **WordPress Admin > WooCommerce > Settings > Payments** and click **Manage** next to KKiapay.
+  </Step>
+  <Step title="Find the webhook URL">
+    Scroll to the bottom of the settings page. Your webhook URL is displayed there in a code block.
+  </Step>
+  <Step title="Copy the URL">
+    The URL follows this format:
+
+    ```
+    https://yourstore.com/?wc-api=Wc_Kkiapay_Gateway_Webhook
+    ```
+
+    Replace `yourstore.com` with your actual domain.
+  </Step>
+</Steps>
+
+## Registering in the KKiapay dashboard
+
+<Steps>
+  <Step title="Log in to your KKiapay dashboard">
+    Go to [app.kkiapay.me/dashboard/developers/keys](https://app.kkiapay.me/dashboard/developers/keys) and sign in.
+  </Step>
+  <Step title="Find the Webhook URL field">
+    Locate the **Webhook URL** input in the developer settings.
+  </Step>
+  <Step title="Enter your webhook URL">
+    Paste the webhook URL copied from your WooCommerce settings page.
+  </Step>
+  <Step title="Save">
+    Save your changes in the KKiapay dashboard.
+  </Step>
+</Steps>
+
+## How it works
+
+When a transaction completes on KKiapay's side, KKiapay sends a POST request to your webhook URL with a JSON payload describing the transaction.
+
+The plugin's `on_kkiapay_webhook()` handler processes the request as follows:
+
+1. **Validates the request** — The handler checks that the `X-KKIAPAY-SECRET` header is present and that the request method is `POST`. Requests that fail either check are silently ignored.
+2. **Parses the payload** — The handler reads `stateData.order_id` and confirms that `stateData.sdk` is `"woocommerce"`. If either value is missing or incorrect, the request is ignored.
+3. **Verifies with the KKiapay API** — The plugin calls `KkiapayGateway::verifyTransaction()` using the `transactionId` from the payload to confirm the transaction status server-side.
+4. **Updates the order** — Based on the verified status:
+   - `SUCCESS` (and amount >= order total): order is marked **Completed**, a note with the transaction ID is added, and stock levels are reduced.
+   - `FAILED`: `handlePaymentFailed()` is called and the order is marked **Failed**.
+
+### Webhook payload structure
+
+```json
+{
+  "transactionId": "abc123",
+  "stateData": {
+    "sdk": "woocommerce",
+    "order_id": "456",
+    "orderer_name": "John Doe",
+    "orderer_email": "john@example.com",
+    "orderer_phone": "+22961234567",
+    "products": "Product Name [product_id: 12] (Qty: 1)"
+  }
+}
+```
+
+<Warning>
+  The webhook endpoint requires a POST request with the `X-KKIAPAY-SECRET` header present. Any request missing this header or using a different HTTP method is immediately discarded without processing.
+</Warning>

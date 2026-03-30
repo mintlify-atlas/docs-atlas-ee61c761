@@ -1,0 +1,90 @@
+---
+title: "Initial Configuration"
+description: "First-time setup after installing KKiapay WooCommerce Plugin"
+---
+
+After activating the plugin, complete the following steps to configure KKiapay as a payment gateway on your WooCommerce store.
+
+<Steps>
+  <Step title="Navigate to WooCommerce Settings">
+    In your WordPress admin, go to **WooCommerce > Settings** and click the **Payments** tab. You will see KKiapay listed among the available payment methods.
+  </Step>
+  <Step title="Enable KKiapay">
+    Toggle **Enable KKiapay Gateway** to on, then click **Set Up** (or **Manage** if the gateway was previously configured) to open the full settings page.
+  </Step>
+  <Step title="Set your store currency to XOF">
+    KKiapay only accepts payments in **XOF (FCFA)**. Go to **WooCommerce > Settings > General**, find the **Currency** field, and set it to **XOF (FCFA)**. If the currency is set to anything else, the gateway will be automatically disabled with an error message.
+  </Step>
+  <Step title="Enter your API keys">
+    Enter your **Public Key**, **Private Key**, and **Secret** from the [KKiapay dashboard](/configuration/api-keys). All three values are required to verify transactions. You can find them under the Developers section of your KKiapay merchant account.
+  </Step>
+  <Step title="Choose test or live mode">
+    Enable **Test Mode** to process payments in the sandbox environment without real transactions. Disable it when you are ready to accept live payments. See [Test Mode](/configuration/test-mode) for details on testing your integration.
+  </Step>
+  <Step title="Save settings">
+    Click **Save changes** at the bottom of the settings page to apply your configuration.
+  </Step>
+</Steps>
+
+---
+
+## Settings overview
+
+The following fields are available on the KKiapay settings page:
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| **Enable/Disable** | Checkbox | Enabled | Activates or deactivates the KKiapay payment gateway at checkout. |
+| **Test Mode** | Checkbox | Disabled | Puts the gateway into sandbox mode. Transactions are simulated and no real money is moved. |
+| **Title** *(optional)* | Text | `Pay by Mobile Money and Credit Card (Kkiapay)` | The payment method label shown to customers during checkout. |
+| **Description** *(optional)* | Text | `Use kkiapay to pay with your Mobile Money account, credit card or bank account` | The short description shown below the title at checkout. |
+| **Public Key** | Password | — | Your KKiapay API public key. Retrieved from the KKiapay dashboard. |
+| **Private Key** | Password | — | Your KKiapay API private key. Retrieved from the KKiapay dashboard. |
+| **Secret** | Password | — | Your KKiapay API secret. Retrieved from the KKiapay dashboard. |
+| **Payment Methods** *(optional)* | Select | `all` | Controls which payment methods appear in the KKiapay widget. Options: **All**, **Mobile Money**, **Bank Cards**. |
+| **Widget Position** *(optional)* | Select | `center` | Sets the horizontal position of the payment widget when rendered inline on your site. Options: **Right Side**, **Left Side**, **Center**. |
+| **Widget Theme** *(optional)* | Text | — | A color value (e.g. `red`, `#3B82F6`) used to style the KKiapay payment widget to match your site's branding. |
+
+---
+
+## Webhook URL
+
+<Note>
+  The KKiapay settings page displays your webhook URL at the bottom of the form. Register this URL in your [KKiapay dashboard](https://app.kkiapay.me/dashboard/developers/keys) to ensure payment confirmations are received even when a customer's network drops before the redirect completes.
+
+  Your webhook URL follows this format:
+
+  ```
+  /?wc-api=Wc_Kkiapay_Gateway_Webhook
+  ```
+
+  For example: `https://yoursite.com/?wc-api=Wc_Kkiapay_Gateway_Webhook`
+</Note>
+
+---
+
+## SSL check
+
+When KKiapay is enabled, the plugin checks whether WooCommerce is configured to enforce SSL on the checkout page. If SSL is not enforced, an admin notice is displayed in your WordPress dashboard.
+
+The check reads the WooCommerce option `woocommerce_force_ssl_checkout`:
+
+```php
+public function do_ssl_check()
+{
+    if ($this->enabled == "yes") {
+        if (get_option('woocommerce_force_ssl_checkout') == "no") {
+            echo "<div class=\"error\"><p>" . sprintf(
+                __(
+                    "<strong>%s</strong> is enabled and WooCommerce is not forcing the SSL certificate on your checkout page. Please ensure that you have a valid SSL certificate and that you are <a href=\"%s\">forcing the checkout pages to be secured.</a>",
+                    'kkiapay-woocommerce'
+                ),
+                $this->method_title,
+                admin_url('admin.php?page=wc-settings&tab=checkout')
+            ) . "</p></div>";
+        }
+    }
+}
+```
+
+To resolve this notice, go to **WooCommerce > Settings > Advanced** and enable **Force secure checkout**. A valid SSL certificate must be installed on your server for live transactions.

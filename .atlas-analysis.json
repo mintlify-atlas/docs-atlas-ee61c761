@@ -1,0 +1,82 @@
+{
+  "projectType": "general",
+  "projectName": "KKiapay WooCommerce Plugin",
+  "projectDescription": "A WooCommerce payment gateway plugin that enables merchants to accept mobile money, credit card, and bank payments via the KKiapay widget directly in their WordPress store.",
+  "theme": "almond",
+  "primaryColor": "#b6395c",
+  "lightColor": "#69718b",
+  "darkColor": "#dab8c2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "requirements"
+            ]
+          },
+          {
+            "group": "Installation",
+            "pages": [
+              "installation/automatic",
+              "installation/manual",
+              "installation/configuration"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/api-keys",
+              "configuration/payment-methods",
+              "configuration/widget-settings",
+              "configuration/test-mode"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/checkout-flow",
+              "guides/webhooks",
+              "guides/refunds",
+              "guides/troubleshooting"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/supported-countries",
+              "reference/transaction-statuses",
+              "reference/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Accept mobile money payments (Moov Money, MTN Money, Orange Money, TMoney, FreeMoney, Wave)",
+    "Accept credit card payments (Visa, Mastercard)",
+    "Sandbox/test mode support for development",
+    "Webhook support for reliable payment confirmation",
+    "WooCommerce Blocks (cart/checkout blocks) compatibility",
+    "HPOS (High-Performance Order Storage) compatibility",
+    "Refund processing via KKiapay dashboard",
+    "Configurable widget position and theme",
+    "Available in Benin, Côte d'Ivoire, Togo, and Senegal"
+  ],
+  "publicApiSurface": [
+    "WC_Kkiapay_Gateway::process_payment($order_id)",
+    "WC_Kkiapay_Gateway::process_refund($order_id, $amount, $reason)",
+    "WC_Kkiapay_Gateway::on_kkiapay_back() — payment callback handler",
+    "WC_Kkiapay_Gateway::on_kkiapay_webhook() — webhook endpoint",
+    "WC_Kkiapay_Gateway::get_callback_url($order_id)",
+    "KkiapayGateway::verifyTransaction($transactionId)",
+    "KkiapayGateway::refundTransaction($transactionId)",
+    "WC_KKiapay_Gateway_Blocks_Support — WooCommerce Blocks integration",
+    "Webhook URL: /?wc-api=Wc_Kkiapay_Gateway_Webhook"
+  ]
+}

@@ -1,0 +1,95 @@
+---
+title: "Troubleshooting"
+description: "Diagnose and fix common issues with the KKiapay WooCommerce Plugin."
+---
+
+<Note>
+  If you cannot resolve your issue using this guide, contact KKiapay support at [kkiapay.zendesk.com/hc/en-us](https://kkiapay.zendesk.com/hc/en-us).
+</Note>
+
+<AccordionGroup>
+  <Accordion title="Payment gateway is not showing at checkout">
+    The KKiapay gateway will not appear at checkout if any of the following conditions are not met.
+
+    **Check 1: WooCommerce is active**
+
+    Confirm that the WooCommerce plugin is installed and activated under **WordPress Admin > Plugins**.
+
+    **Check 2: KKiapay gateway is enabled**
+
+    Go to **WooCommerce > Settings > Payments** and verify that KKiapay is toggled on. If it appears greyed out or disabled, check the currency setting below.
+
+    **Check 3: Store currency is XOF (FCFA)**
+
+    The plugin's `is_valid_for_use()` function checks the store currency. If the currency is not `XOF`, the plugin sets `enabled = false` and the gateway is hidden from checkout entirely.
+
+    To fix this, go to **WooCommerce > Settings > General**, set **Currency** to **XOF (FCFA)**, and save.
+  </Accordion>
+
+  <Accordion title='"Kkiapay does not support your store currency" admin notice'>
+    **Cause:** The store currency is not set to XOF (FCFA).
+
+    **Fix:** Go to **WooCommerce > Settings > General**, find the **Currency** field, change it to **XOF (FCFA)**, and save your settings. The notice will disappear and the gateway will become active.
+  </Accordion>
+
+  <Accordion title="SSL warning in the WordPress admin">
+    You may see the following notice in your WordPress admin:
+
+    > **KKiapay** is enabled and WooCommerce is not forcing the SSL certificate on your checkout page. Please ensure that you have a valid SSL certificate and that you are forcing the checkout pages to be secured.
+
+    This warning is shown by the plugin's `do_ssl_check()` function when `woocommerce_force_ssl_checkout` is set to `"no"`.
+
+    **Fix:** Go to **WooCommerce > Settings > Advanced** and enable **Force secure checkout**, or click the link in the notice to go directly to the setting. You must also have a valid SSL certificate installed on your server.
+  </Accordion>
+
+  <Accordion title="Payment completes but order stays in processing or pending">
+    **Cause:** The customer's browser redirect (callback) failed after payment. This typically happens due to a dropped network connection, the customer closing the browser, or a server-side redirect error.
+
+    **Fix:** Configure the webhook URL in your KKiapay dashboard. Webhooks are server-to-server and are not affected by the customer's browser state. See [Webhooks](/guides/webhooks) for setup instructions.
+  </Accordion>
+
+  <Accordion title="Transaction verification fails">
+    The plugin calls `KkiapayGateway::verifyTransaction()` to confirm payment status. If the API call fails or returns an error, the function returns `STATUS::TRANSACTION_NOT_FOUND` and the order is not updated.
+
+    **Check your API keys:**
+    - Go to **WooCommerce > Settings > Payments > KKiapay > Manage**
+    - Confirm that **Public Key**, **Private Key**, and **Secret** are all filled in
+    - Verify you are using the correct keys for the current mode:
+      - **Test mode enabled:** use your sandbox keys
+      - **Test mode disabled:** use your live keys
+
+    Mixing sandbox and live keys is a common cause of verification failures.
+
+    **Check the transaction ID:** The transaction ID is passed as a query parameter in the callback URL. If it is missing or malformed, verification cannot proceed.
+  </Accordion>
+
+  <Accordion title="Need to issue a refund">
+    The current plugin version (2.4.8) does not expose a **Refund via KKiapay** button in the WooCommerce order screen because the `refunds` gateway capability is not active.
+
+    **To refund a transaction:**
+
+    1. Find the KKiapay transaction ID in the WooCommerce order notes.
+    2. Log in to your [KKiapay merchant dashboard](https://app.kkiapay.me).
+    3. Navigate to **Transactions**, locate the transaction by ID, and use the refund/reversal option.
+
+    See [Processing Refunds](/guides/refunds) for full details.
+  </Accordion>
+
+  <Accordion title='Orders stuck on "On Hold"'>
+    **Cause:** KKiapay returned a `PENDING` status for the transaction. This means the payment was initiated but not yet confirmed by the payment provider (e.g. the customer's Mobile Money operator has not processed it yet).
+
+    The plugin deliberately sets the order to **On Hold** in this case rather than completing or failing it, because the payment may still succeed.
+
+    **Actions to take:**
+
+    1. Wait for the webhook notification. If you have configured a webhook URL, KKiapay will send a follow-up event when the transaction status changes. The plugin will then update the order automatically.
+    2. If no webhook is configured, log in to the **KKiapay dashboard** and check the transaction status manually. If it shows as successful, you can manually update the order status in WooCommerce.
+    3. If the transaction ultimately fails in the KKiapay dashboard, mark the order as **Failed** manually and notify the customer.
+  </Accordion>
+
+  <Accordion title="Plugin not updating automatically">
+    If you installed the plugin by uploading the ZIP file or copying files via FTP, WordPress cannot update it automatically because it is not registered as a plugin from the WordPress.org repository.
+
+    **Fix:** Download the latest version of the plugin and re-upload it manually. See [Manual Installation](/installation/manual) for step-by-step instructions.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,70 @@
+---
+title: "Introduction"
+description: "Overview of the KKiapay WooCommerce Plugin — accept mobile money, credit card, and bank payments in your WooCommerce store."
+---
+
+The KKiapay WooCommerce Plugin extends WooCommerce to let you accept payments directly on your store via the KKiapay widget. It supports mobile money operators, major card networks, and direct bank transfers across multiple West African countries.
+
+## What the plugin does
+
+When a customer places an order and selects KKiapay, WooCommerce redirects them to a receipt page on your store. From there, the KKiapay payment widget opens as an overlay. The customer selects their preferred payment method, completes the transaction, and is redirected back to your store where the plugin verifies the result and updates the order status.
+
+The plugin handles:
+
+- Rendering the KKiapay payment widget on your store's receipt page
+- Verifying transactions against the KKiapay API
+- Updating WooCommerce order statuses (`completed`, `on-hold`, `failed`)
+- Receiving real-time payment confirmations via webhooks
+
+## Supported payment methods
+
+| Method | Type |
+|---|---|
+| Moov Money | Mobile Money |
+| MTN Money | Mobile Money |
+| Orange Money | Mobile Money |
+| TMoney | Mobile Money |
+| FreeMoney | Mobile Money |
+| Wave | Mobile Money |
+| Visa | Credit / Debit Card |
+| Mastercard | Credit / Debit Card |
+
+## Supported countries
+
+- Benin
+- Côte d'Ivoire
+- Togo
+- Senegal
+
+## Plugin details
+
+| Detail | Value |
+|---|---|
+| Version | 2.4.8 |
+| WordPress | 6.0 or higher (tested up to 6.4.3) |
+| WooCommerce | 6.0 or higher (tested up to 6.4.3) |
+| PHP | 7.4 or higher |
+| Store currency | XOF (FCFA) — required |
+| License | GPLv3 |
+
+## Compatibility
+
+The plugin declares compatibility with:
+
+- **WooCommerce Blocks** — the payment method is available in the block-based cart and checkout.
+- **High-Performance Order Storage (HPOS)** — the plugin uses `custom_order_tables` compatibility, so it works with WooCommerce's modern order storage engine.
+
+<Warning>
+  The store currency **must** be set to XOF (FCFA). If any other currency is configured, the KKiapay payment gateway is automatically disabled.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="bolt" href="/quickstart">
+    Get KKiapay accepting payments in your store in minutes.
+  </Card>
+  <Card title="Requirements" icon="circle-check" href="/requirements">
+    Review system requirements before installing the plugin.
+  </Card>
+</CardGroup>
